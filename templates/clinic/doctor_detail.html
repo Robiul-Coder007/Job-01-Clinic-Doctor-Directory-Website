@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-success text-white">
+        <h3 class="mb-0">{{ doctor.name|upper }}</h3>
+    </div>
+    <div class="card-body">
+        <p><strong>Department:</strong> {{ doctor.department }}</p>
+        <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+        <p><strong>Joining Date:</strong> {{ doctor.joining_date|date:"d F Y" }}</p>
+        <p><strong>Consultation Fee:</strong> {{ doctor.fee|floatformat:2 }} BDT</p>
+        <p>
+            <strong>Availability:</strong>
+            <span class="badge {% if doctor.available %}bg-success{% else %}bg-danger{% endif %}">
+                {{ doctor.available|yesno:"Available,Not Available" }}
+            </span>
+        </p>
+        <a href="{% url 'enquiry' %}" class="btn btn-success me-2">Send Enquiry</a>
+        <a href="{% url 'doctor_list' %}" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

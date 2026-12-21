@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Enquiry - Green Life Clinic{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="mb-3">Patient Enquiry</h2>
+
+                {% if submitted %}
+                <div class="alert alert-success">
+                    Thank you, <strong>{{ form_data.name }}</strong>! Your enquiry has been received.
+                </div>
+                {% endif %}
+
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" action="{% url 'enquiry' %}" id="enquiryForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Full Name:</label>
+                        <input type="text" name="name" class="form-control" value="{{ form_data.name|default:'' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address:</label>
+                        <input type="email" name="email" class="form-control" value="{{ form_data.email|default:'' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Select Doctor:</label>
+                        <select name="doctor" class="form-select">
+                            <option value="">-- General Enquiry --</option>
+                            {% for doc in doctors %}
+                            <option value="{{ doc.name }}">{{ doc.name }} ({{ doc.specialization }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message:</label>
+                        <textarea name="message" rows="4" class="form-control" required>{{ form_data.message|default:'' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success">Submit Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

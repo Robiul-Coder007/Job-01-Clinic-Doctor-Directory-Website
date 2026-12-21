@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h2 class="mb-2 mb-md-0">Doctor Directory ({{ doctors|length }})</h2>
+    <form method="get" action="{% url 'doctor_list' %}" class="d-flex">
+        <input type="text" name="s" value="{{ query }}" class="form-control me-2" placeholder="Search name or specialization...">
+        <button type="submit" class="btn btn-success">Search</button>
+    </form>
+</div>
+
+<div class="table-responsive bg-white rounded shadow-sm p-3">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-success">
+            <tr>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Specialization</th>
+                <th>Joining Date</th>
+                <th>Fee (BDT)</th>
+                <th>Available</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doc in doctors %}
+            <tr>
+                <td class="fw-semibold">{{ doc.name }}</td>
+                <td><a href="{% url 'department' doc.department %}">{{ doc.department }}</a></td>
+                <td>{{ doc.specialization|title }}</td>
+                <td>{{ doc.joining_date|date:"d M Y" }}</td>
+                <td>{{ doc.fee|floatformat:2 }}</td>
+                <td>
+                    {% if doc.available %}
+                        <span class="badge bg-success">{{ doc.available|yesno:"Yes,No" }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">{{ doc.available|yesno:"Yes,No" }}</span>
+                    {% endif %}
+                </td>
+                <td><a href="{% url 'doctor_detail' doc.id %}" class="btn btn-sm btn-outline-primary">Details</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center text-muted py-4">No doctors found matching "{{ query }}".</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

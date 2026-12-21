@@ -1,0 +1,60 @@
+{% load static %}
+<div class="container mt-3">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success card shadow-sm rounded px-2">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center fw-bold" href="{% url 'home' %}">
+        <img src="{% static 'images/logo1.jpg' %}" alt="Green Life Clinic Logo" class="clinic-logo rounded">
+        Green Life Clinic
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'home' %}">
+              <i class="fas fa-home me-1"></i> Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'doctor_list' %}">
+              <i class="fas fa-user-md me-1"></i> Doctors
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-hospital me-1"></i> Departments
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              {% for dept in departments %}
+                <li>
+                  <a class="dropdown-item" href="{% url 'department' dept %}">{{ dept }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'enquiry' %}">
+              <i class="fas fa-envelope me-1"></i> Enquiry
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'about' %}">
+              <i class="fas fa-info-circle me-1"></i> About
+            </a>
+          </li>
+        </ul>
+
+        <form class="d-flex mt-2 mt-lg-0" role="search" method="GET" action="{% url 'doctor_list' %}">
+          <input class="form-control me-2" type="search" name="s"
+            value="{% if request.resolver_match.url_name == 'doctor_list' %}{{ request.GET.s|default:'' }}{% endif %}"
+            placeholder="Search doctors..." aria-label="Search doctors">
+          <button class="btn btn-light text-success fw-semibold" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</div>

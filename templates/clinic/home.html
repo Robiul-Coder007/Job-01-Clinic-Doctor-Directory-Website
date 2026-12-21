@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-4 p-md-5 mb-4 rounded bg-white shadow-sm border">
+    <h1 class="display-6 fw-bold text-success">Welcome to Green Life Clinic</h1>
+    <p class="lead">Find our specialist doctors, check availability, and send an enquiry online.</p>
+    <a href="{% url 'doctor_list' %}" class="btn btn-success me-2">Browse Doctors</a>
+    <a href="{% url 'enquiry' %}" class="btn btn-outline-success">Send Enquiry</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Total Doctors</h5>
+                <h2 class="fw-bold">{{ total_doctors }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title text-muted">Available Today</h5>
+                <h2 class="fw-bold text-success">{{ available_count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-3">Featured Doctors</h4>
+<div class="row g-3">
+    {% for doc in featured_doctors %}
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ doc.name|upper }}</h5>
+                <p class="card-text mb-1"><strong>Department:</strong> {{ doc.department }}</p>
+                <p class="card-text mb-2"><strong>Specialization:</strong> {{ doc.specialization }}</p>
+                <a href="{% url 'doctor_detail' doc.id %}" class="btn btn-sm btn-outline-success">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
