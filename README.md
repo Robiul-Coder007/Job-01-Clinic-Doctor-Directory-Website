@@ -9,4 +9,5 @@ python -m venv env
 .\env\scripts\activate
 pip install django
 python manage.py migrate
+python manage.py collectstatic --noinput
 python manage.py runserver
