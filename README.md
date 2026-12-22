@@ -3,7 +3,7 @@
 Run the following commands in the terminal:
 
 ```bash
-git clone https://github.com/Robiul-Coder007/Job-01-Clinic-Doctor-Directory-Website.git
+git clone https://github.com/Robiul-Coder007/Job-01-Clinic-Doctor-Directory-Website.git .
 cd Job-01-Clinic-Doctor-Directory-Website
 python -m venv env
 .\env\scripts\activate
